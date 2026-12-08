@@ -1,0 +1,21 @@
+MoBridge
+Copyright 2026 The MoBridge Authors
+
+This product includes software licensed under the Apache License, Version 2.0,
+and incorporates third-party components under their respective licenses:
+
+- FastWAM (MIT License)
+  License: third_party/FastWAM/LICENSE
+  Used by MoBridge's Mixture-of-Transformers and Wan2.1/2.2 model integration.
+
+- OpenWAM / wdam video backbone (MIT License)
+  License: src/mobridge/vendor/wdam/LICENSE
+  Contains Wan video backbone modules derived from DiffSynth-Studio
+  (Apache License 2.0; see
+  src/mobridge/vendor/wdam/model/video_backbone/wan/license/LICENSE and
+  src/mobridge/vendor/wdam/model/video_backbone/wan/license/NOTICE).
+
+External pretrained checkpoints, visual foundation model repositories
+(Wan2.1-I2V-14B-480P, Wan2.2-TI2V-5B, V-JEPA 2.1, DINOv3 Video), and the MANO
+hand model are not redistributed in this repository and remain subject to
+their respective upstream licenses.

@@ -1,0 +1,318 @@
+# MoBridge Stage 1: 13 frames @ 320x256, no captions, global batch size 1024, 10,000 steps.
+# Example 4-node x 8-GPU topology: 32 GPUs x batch_size 8 x grad_accum 4 = 1024.
+paths:
+  weights: ${oc.env:MOBRIDGE_WEIGHTS,weights}
+  code: ${oc.env:MOBRIDGE_EXTERNAL,external}
+  data: ${oc.env:MOBRIDGE_DATA,data}
+
+task_name: mobridge_stage1_13x256
+output_dir: outputs/stage1_13x256
+resume: null
+init_weights: null
+
+batch_size: 8
+gradient_accumulation_steps: 4
+max_steps: 10000
+learning_rate: 1.0e-4
+lr_min: 1.0e-6
+lr_scheduler_type: cosine
+lr_warmup_steps: 500
+lr_warmup_ratio: 0.0
+weight_decay: 0.01
+max_grad_norm: 1.0
+mixed_precision: bf16
+seed: 42
+
+num_workers: 4
+dataloader_prefetch_factor: 1
+dataloader_multiprocessing_context: spawn
+dataloader_pin_memory: true
+dataloader_video_uint8: true
+
+log_every: 10
+save_every: 1000
+eval_every: 1000
+eval_at_end: true
+eval_num_inference_steps: 10
+eval_samples_per_source: 8
+eval_videos_per_source: 4
+eval_seed: 42
+save_full_states_for_resume: true
+extra_save_eval_steps: []
+extra_eval_steps: []
+
+tracking:
+  enabled: false
+  backend: wandb
+
+data:
+  data_root: ${paths.data}
+  stats_path: ${paths.data}/stats.json
+  train_manifest: ${paths.data}/train.jsonl
+  val_manifest: ${paths.data}/val.jsonl
+  enabled_sources:
+    - egodex
+    - egovid
+    - agibot
+    - realsource
+    - galaxea_r1lite
+  source_sampling:
+    weights:
+      egodex: 0.2
+      egovid: 0.2
+      agibot: 0.2
+      realsource: 0.2
+      galaxea_r1lite: 0.2
+  mano_model_dir: ${paths.weights}/mano
+  mano_smplx_package: ${oc.env:SMPLX_PACKAGE,null}
+  online_text_embedding_cache:
+    enabled: true
+    cache_dir: ${paths.data}/text_cache
+    context_len: 512
+    text_padding_visible: false
+    batch_size: 16
+    memory_cache_size: 16
+    model_id: ${paths.weights}/Wan2.1-I2V-14B-480P
+    tokenizer_model_id: ${paths.weights}/Wan2.1-I2V-14B-480P
+    redirect_common_files: false
+    offload_encoder: true
+    precomputed_only: false
+
+video61_highres:
+  enabled: false
+
+model:
+  world_latent_dim: 32
+  world_latent_normalization:
+    enabled: false
+    stats_path: null
+    eps: 1.0e-6
+  action_dim: 80
+  proprio_dim: 102
+  action_horizon: 12
+  max_action_horizon: 12
+  text_dim: 4096
+  hidden_dim: 1024
+  video_sample_stride: 1
+  vae_temporal_downsample_factor: 4
+  action_can_see_latent: true
+  stage1_text_dropout_prob: 1.0
+  stage1_video_augmentation:
+    enabled: true
+    batched_color_jitter: true
+    layout: single_view
+    encoder_view:
+      crop_prob: 0.0
+      color_jitter_prob: 0.8
+    decoder_view:
+      crop_prob: 0.0
+      color_jitter_prob: 0.8
+    crop_scale: [0.8, 1.0]
+    crop_relative_ratio: [1.0, 1.3]
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.0
+  flow_train_shift: 5.0
+  flow_num_train_timesteps: 1000
+  rae_feature_dim: 1024
+  vision_feature_dim: null
+  wan_feature_dim: 48
+  compressor_num_layers: 6
+  compressor_num_heads: 8
+  compressor_ffn_dim: 2048
+  vae_patch_size: 2
+  use_embodiment_context: true
+  num_embodiment_embeddings: 4
+  default_embodiment_id: 0
+  embodiment_source_ids:
+    egodex: 0
+    egovid: 0
+    agibot: 1
+    realsource: 2
+    galaxea_r1lite: 3
+  routed_action_io: true
+  action_space_ids:
+    - human
+    - agibot
+    - realsource
+    - galaxea_r1lite
+  lambda_video: 1.0
+  lambda_action: 1.0
+  vfms:
+    enabled:
+      - dino_video
+      - vjepa2_1
+      - wan2_2_vae
+    dino_video:
+      repo_path: ${paths.code}/lingbot-vla-v2
+      weights_path: ${paths.weights}/dino_video/teacher_step_10000.pth
+      config_path: ${paths.weights}/dino_video/config.yaml
+      attention_mode: flex_block_causal
+      input_size: 256
+      n_blocks: 1
+      feature_dim: 1024
+      batch_chunk_size: 0
+      effective_fps: 1.0
+      use_warmup_frame: true
+      normalize_features: false
+      stats_path: null
+      normalization_eps: 1.0e-6
+      device: cuda
+    vjepa2_1:
+      repo_path: ${paths.code}/vjepa2
+      weights_path: ${paths.weights}/vjepa2_1_vitG_384.pt
+      checkpoint_key: target_encoder
+      image_size: 384
+      num_frames: 64
+      patch_size: 16
+      tubelet_size: 2
+      feature_dim: 1664
+      batch_chunk_size: 0
+      torch_dtype: bf16
+      normalize_features: false
+      stats_path: null
+      normalization_eps: 1.0e-6
+      device: cuda
+    wan2_2_vae:
+      encode_batch_size: 0
+      model_id: ${paths.weights}/Wan2.2-TI2V-5B
+      tokenizer_model_id: ${paths.weights}/Wan2.1-I2V-14B-480P
+      redirect_common_files: false
+      device: cuda
+      torch_dtype: bf16
+      normalize_features: false
+      stats_path: null
+      normalization_eps: 1.0e-6
+  fastwam_initialization:
+    model_id: ${paths.weights}/Wan2.1-I2V-14B-480P
+    tokenizer_model_id: ${paths.weights}/Wan2.1-I2V-14B-480P
+    action_payload: null
+    latent_payload: ${paths.weights}/LatentDiT_from_Wan21_I2V14B_512hdim.pt
+    mot_checkpoint_mixed_attn: true
+    skip_dit_load_from_pretrain: false
+    redirect_common_files: false
+    video_dit_config:
+      has_image_input: true
+      patch_size: [1, 2, 2]
+      in_dim: 36
+      hidden_dim: 5120
+      ffn_dim: 13824
+      freq_dim: 256
+      text_dim: 4096
+      out_dim: 16
+      num_heads: 40
+      attn_head_dim: 128
+      num_layers: 40
+      eps: 1.0e-6
+      seperated_timestep: false
+      require_clip_embedding: true
+      require_vae_embedding: true
+      fuse_vae_embedding_in_latents: false
+      use_gradient_checkpointing: true
+      video_attention_mask_mode: bidirectional
+      action_conditioned: false
+      action_group_causal_mask_mode: group_diagonal
+    action_dit_config:
+      hidden_dim: 512
+      ffn_dim: 4096
+      num_heads: 40
+      attn_head_dim: 128
+      num_layers: 40
+      text_dim: 4096
+      freq_dim: 256
+      eps: 1.0e-6
+      use_gradient_checkpointing: true
+    latent_dit_config:
+      hidden_dim: 512
+      ffn_dim: 4096
+      num_heads: 40
+      attn_head_dim: 128
+      num_layers: 40
+      text_dim: 4096
+      freq_dim: 256
+      eps: 1.0e-6
+      use_gradient_checkpointing: true
+  wan21_i2v:
+    enabled: true
+    checkpoint_dir: ${paths.weights}/Wan2.1-I2V-14B-480P
+    encode_batch_size: 4
+  video_lora:
+    enabled: true
+    rank: 32
+    alpha: 32
+    dropout: 0.0
+  disentangled_stage1:
+    enabled: true
+    format_version: motion_camera_dualmask_sparse_ca_wan21_i2v_v1
+    motion_tokens: 12
+    camera_tokens: 12
+    sink_tokens: 0
+    latent_dropout_prob: 0.1
+    lambda_camera: 1.0
+    action_representation: first_camera_delta_eef20_source_routed_v1
+    camera_representation: first_camera_relative_pose9_v1
+    featuremask:
+      enabled: true
+      mode: dual
+      probability: 1.0
+      fraction: 0.3
+      sigma: 38.4
+      floor: 0.2
+      block_size: 16
+      rectangle_fraction: 0.3
+      beta_alpha: 6.0
+      beta_beta: 14.0
+    video_latent_cross_attention:
+      enabled: true
+      every_n_blocks: 4
+    cross_pair:
+      enabled: true
+      train_enabled: false
+      eval_pairs_per_direction: 0
+      human_interface_protocol: shared_human_v1
+    physical_time:
+      enabled: true
+      protocol: wan_native_grid_v1
+      reference_fps: null
+      temporal_compression: 4
+      video_sample_stride: 1
+    target_embodiment_ids:
+      egodex: 0
+      egovid: 0
+      agibot: 1
+      realsource: 2
+      galaxea_r1lite: 3
+    source_action_space_ids:
+      egodex: human
+      egovid: human
+      agibot: agibot
+      realsource: realsource
+      galaxea_r1lite: galaxea_r1lite
+    wan_native_preservation:
+      enabled: true
+      protocol: wan_native_zero_state_v1
+      text_tokens: 512
+    shared_tcp_mano_fm:
+      enabled: true
+      protocol: shared_tcp_mano_pca_fm_v1
+      mano_loss_weight: 1.0
+      sequence_timestep_precision: fp32
+      temporal_sampling: shared_tcp_mano_source_rate13_v1
+      tcp_frame_protocol: humanego_mixed_mcp_tcp_v1
+      tcp_label_protocol: fitted_mano_tcp_v1
+    reference_cross_pair:
+      enabled: true
+      protocol: shared_tcp_mano_hybrid_reference_cross_v1
+      pair_fraction: 0.25
+      action_weight: 0.25
+      mano_weight: 0.25
+      hybrid_options:
+        pca_max_rotation_error_deg: 5.0
+        pca_max_keypoint_error_m: 0.005
+        wrist_smoothing_sigma_frames: 0.8
+        opening_steps: 240
+        opening_width_tolerance_m: 0.002
+        opening_direction_tolerance_deg: 30.0
+    long_sequence:
+      enabled: false

@@ -1,0 +1,6 @@
+Action: Starting from a two-sided hold on a thin flexible garment, the support side keeps one section of fabric anchored while the active side maintains a pinch and makes a short visible adjustment of the fold across the table, with small TCP translation, slight rotation, and maintained or tightening closure rather than a full release.
+Perform this functional motion with the target actor and target object described below; keep their appearance and the initial contact shown in the image.
+Scene: A small design-school workshop: rounded plywood bench, cobalt shelving and translucent curtains.
+Actor: An adult human with anatomically natural hands, realistic skin creases, and ordinary sleeves.
+Initial state: A human stands at the table with both hands already engaged with the flexible object. The left hand is already holding down or lightly pinching one side as a support/stabilizing contact. The right hand is already pinching another edge or fold that is ready to be drawn or adjusted. The non-moving side is support, not inactive and not out of view.
+Target object: A plain rectangular microfiber cleaning cloth lying on a workbench, with one sewn edge lightly held by the left gripper and a lifted corner fold pinched by the right gripper..

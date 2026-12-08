@@ -1,0 +1,11 @@
+{
+  "mode": "same_source",
+  "description": "Human-to-human lift of a tea tin (shared motion & camera source).",
+  "target_embodiment": "egodex",
+  "target_view": "resize",
+  "text_cfg": 1.0,
+  "motion_cfg": 1.0,
+  "camera_cfg": 1.0,
+  "steps": 30,
+  "seed": 42
+}

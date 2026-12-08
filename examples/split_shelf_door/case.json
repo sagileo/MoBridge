@@ -1,0 +1,11 @@
+{
+  "mode": "split_source",
+  "description": "Shelf manipulation motion combined with a lateral camera translation.",
+  "target_embodiment": "agibot",
+  "target_view": "resize",
+  "text_cfg": 3.0,
+  "motion_cfg": 1.0,
+  "camera_cfg": 1.5,
+  "steps": 30,
+  "seed": 42
+}

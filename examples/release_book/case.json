@@ -1,0 +1,12 @@
+{
+  "mode": "same_source",
+  "description": "Open the left gripper to release a book onto the desk.",
+  "target_embodiment": "realsource",
+  "target_view": "resize",
+  "static_camera": true,
+  "text_cfg": 3.0,
+  "motion_cfg": 3.0,
+  "camera_cfg": 1.0,
+  "steps": 30,
+  "seed": 42
+}

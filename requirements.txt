@@ -1,0 +1,21 @@
+# Install a CUDA-compatible torch/torchvision pair first (see README).
+torch>=2.7,<2.8
+torchvision>=0.22,<0.23
+numpy==1.26.4
+scipy==1.12.0
+Pillow==12.0.0
+av==16.0.1
+einops==0.8.1
+safetensors==0.5.3
+transformers==4.49.0
+huggingface-hub==0.35.0
+omegaconf==2.3.0
+sentencepiece==0.2.1
+ftfy==6.3.1
+regex
+timm>=0.9,<2
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+tqdm
+rich
+PyYAML
