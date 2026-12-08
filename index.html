@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoBridge: Learning Transferable Latent Actions for Cross-Embodiment World Modeling</title>
+  <meta name="description" content="MoBridge is an end-to-end latent-action world model that learns transferable, body-camera-disentangled motion representations across human hands and robot arms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand"><span class="brand-dot"></span>MoBridge</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#categorized-gallery">Motions &amp; Directions</a>
+        <a href="#independent-control">Independent Control</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>
+          <span class="title-accent">MoBridge</span>: Learning Transferable Latent Actions for Cross-Embodiment World Modeling
+        </h1>
+
+        <div class="authors">
+          <span>Henglei Lv<sup>1,2</sup></span>
+          <span>Bailin Deng<sup>3</sup></span>
+          <span>Xiaoqiang Liu<sup>4</sup></span>
+          <span>Yan Zhou<sup>4</sup></span>
+          <span>Pengfei Wan<sup>4</sup></span>
+          <span>Lin Gao<sup>1,2,*</sup></span>
+        </div>
+
+        <div class="affiliations">
+          <span><sup>1</sup>Institute of Computing Technology, Chinese Academy of Sciences</span>
+          <span><sup>2</sup>University of Chinese Academy of Sciences</span>
+          <span><sup>3</sup>Cardiff University</span>
+          <span><sup>4</sup>KlingAI Research</span>
+        </div>
+        <div class="author-note"><sup>*</sup>Corresponding author</div>
+
+        <div class="cta-row">
+          <!-- TODO: Replace href="#" with your arXiv URL (e.g., https://arxiv.org/abs/XXXX.XXXXX) once uploaded -->
+          <a id="arxiv-link" class="btn btn-placeholder" href="#" title="arXiv link will be added soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            arXiv <span class="btn-badge">Coming Soon</span>
+          </a>
+
+          <a class="btn" href="assets/paper/MoBridge.pdf" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
+            Paper (PDF)
+          </a>
+
+          <a class="btn btn-primary" href="https://github.com/sagileo/MoBridge" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code (GitHub)
+          </a>
+
+          <a class="btn" href="https://huggingface.co/sagileo/MoBridge" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Weights (HuggingFace)
+          </a>
+
+          <a class="btn" href="#demo-video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Demo Video
+          </a>
+
+          <a class="btn" href="#bibtex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            BibTeX
+          </a>
+        </div>
+
+        <div class="tldr-box">
+          <strong>TL;DR:</strong> <strong>MoBridge</strong> is an end-to-end latent-action world model that transfers egocentric body motion and camera motion across human hands, robot arms, and novel scenes—supporting both <em>video-driven</em> and <em>action-driven</em> control, independent body–camera composition, and zero-shot generalization to unseen robot embodiments.
+        </div>
+
+        <!-- Main Narrated Demo Video -->
+        <div id="demo-video" class="demo-card">
+          <video id="demo-video-player" controls preload="metadata" poster="assets/img/demo_poster.jpg">
+            <source src="assets/video/demo/mobridge_demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <div class="chapter-bar" aria-label="Demo video chapters">
+            <button class="chapter-btn active" data-time="0"><span class="ts">0:00</span>Intro</button>
+            <button class="chapter-btn" data-time="11"><span class="ts">0:11</span>One Motion, Different Targets</button>
+            <button class="chapter-btn" data-time="29"><span class="ts">0:29</span>Same Scene, Different Motions</button>
+            <button class="chapter-btn" data-time="44"><span class="ts">0:44</span>Independent Control</button>
+            <button class="chapter-btn" data-time="61"><span class="ts">1:01</span>Method Comparisons</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract & Method Overview -->
+    <section id="overview" class="section alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Overview &amp; Method</span>
+          <h2>Abstract &amp; Architecture</h2>
+        </div>
+
+        <p class="abstract-text">
+          Latent actions offer a shared manipulation interface across scenes and embodiments. A general-purpose representation must support faithful reconstruction while preserving action semantics in novel scenarios. Regression-based visual reconstruction can favor demonstration-specific representations, entangling body motion with appearance and camera changes.
+          We introduce <strong>MoBridge</strong>, an end-to-end latent-action world model that learns transferable motion representations from egocentric human and robot videos.
+          A <em>dual-mask encoder</em> and <em>Restricted Information Flow</em> separate body-motion and camera pathways within a Mixture-of-Transformers. A latent expert contextualizes motion using the target's first frame and initial state.
+          <em>Joint visual–kinematic flow matching</em> trains video, body-action, and camera-trajectory generation with a pretrained video decoder, supporting generalization across target conditions by modeling conditional motion distributions rather than regressing clean trajectories.
+          <em>Cross-pair action supervision</em> enforces shared tool-center-point (TCP) motion and embodiment-specific articulation across target conditions without paired transfer videos.
+          As a downstream application, <strong>MoBridge-13-AC</strong> predicts latents from explicit controls for action-driven world modeling, demonstrating latent-space robustness and predictability.
+          MoBridge achieves state-of-the-art cross-scene and cross-embodiment motion transfer between hands and robots, with independent body-motion and camera control and zero-shot generalization to unseen robot embodiments.
+        </p>
+
+        <div class="figure-frame">
+          <img src="assets/img/pipeline.png" alt="Overview of the MoBridge architecture" data-zoomable />
+          <div class="figure-caption">
+            <strong>Overview of MoBridge.</strong> Dual-mask encoding extracts body-motion and camera latents from frozen visual features. A latent expert contextualizes them layer by layer with target initial conditions inside a three-expert Mixture-of-Transformers with Restricted Information Flow, jointly trained via visual–kinematic flow matching and TCP-consistent cross-pair action supervision. <em>(Click image to zoom.)</em>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <div class="pillar-num">1</div>
+            <h3>Body–Camera-Disentangled World Model</h3>
+            <p>Dual feature masks, Restricted Information Flow, and a target-conditioned latent expert cleanly separate manipulation motion from viewpoint changes for compositional transfer.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">2</div>
+            <h3>Joint Visual–Kinematic Flow Matching</h3>
+            <p>Noise-conditioned velocity prediction jointly reconstructs video, body actions, and camera trajectories, outperforming clean-trajectory regression on cross-scene transfer.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">3</div>
+            <h3>TCP-Consistent Cross-Pair Supervision</h3>
+            <p>Recombines source body latents with new target initial states in a unified 80D TCP action space, training cross-embodiment reuse without paired transfer videos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Cross-Scene & Cross-Embodiment Showcase -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">In-the-Wild Showcase</span>
+          <h2>Cross-Scene &amp; Cross-Embodiment Transfer</h2>
+          <p>Driving diverse human hands and robot arms from real-recorded demonstrations (61-frame 832&times;480 generation).</p>
+        </div>
+
+        <div class="tabs" data-tab-group="showcase">
+          <button class="tab-btn active" data-tab="one-source">One Source &rarr; Four Targets (Human &amp; Robot)</button>
+          <button class="tab-btn" data-tab="same-scene">Same Scene &rarr; Different Source Motions</button>
+        </div>
+
+        <!-- Tab 1: One Source -> Four Targets -->
+        <div class="tab-panel active" data-tab-panel="showcase" data-tab-id="one-source">
+          <div class="grid-2">
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/one_src_rotate.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-rotation">Rotate</span>
+                  <span class="tag tag-dir">1 Source &rarr; 2 Human + 2 Robot Targets</span>
+                </div>
+                <h3 class="card-title">Wrist Rotation Across Embodiments</h3>
+                <p class="card-desc">A single real-recorded human wrist rotation simultaneously drives two novel human scenes (top row) and two robot platforms (AgiBot &amp; RealSource, bottom row).</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/one_src_lift.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-translation">Lift / Translation</span>
+                  <span class="tag tag-dir">1 Source &rarr; 2 Human + 2 Robot Targets</span>
+                </div>
+                <h3 class="card-title">Upward Lift Transfer</h3>
+                <p class="card-desc">Upward hand translation transfers faithfully to both novel human-hand targets and bimanual robot grippers while preserving each target's scene and appearance.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/one_src_release.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-open_close">Release / Open</span>
+                  <span class="tag tag-dir">1 Source &rarr; 2 Human + 2 Robot Targets</span>
+                </div>
+                <h3 class="card-title">Grasp Release &amp; Gripper Opening</h3>
+                <p class="card-desc">Human finger opening maps to natural hand release on human targets and synchronized jaw opening on AgiBot and RealSource robots.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/one_src_place.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-translation">Place</span>
+                  <span class="tag tag-dir">1 Source &rarr; 2 Human + 2 Robot Targets</span>
+                </div>
+                <h3 class="card-title">Object Placement Transfer</h3>
+                <p class="card-desc">A single downward placement demonstration drives four distinct human and robot workspaces in lockstep.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Same Scene -> Different Source Motions -->
+        <div class="tab-panel" data-tab-panel="showcase" data-tab-id="same-scene">
+          <div class="grid-3">
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/same_scene_book.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-rotation">Rotate</span>
+                  <span class="tag tag-motion-open_close">Release</span>
+                </div>
+                <h3 class="card-title">Book Workspace</h3>
+                <p class="card-desc">Same RealSource robot &amp; book setup driven by two distinct human demonstrations: rotating vs. releasing.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/same_scene_slippers.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-open_close">Release</span>
+                  <span class="tag tag-motion-translation">Place</span>
+                </div>
+                <h3 class="card-title">Slippers Workspace</h3>
+                <p class="card-desc">Same robot tabletop setting executing either grasp release or placement according to the driving source clip.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/showcase/same_scene_pen.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-open_close">Release</span>
+                  <span class="tag tag-motion-translation">Place</span>
+                </div>
+                <h3 class="card-title">Pen Holder Workspace</h3>
+                <p class="card-desc">Swapping the driving motion video changes the robot's executed manipulation while maintaining scene identity.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 4 Motion Types x 4 Transfer Directions Categorized Gallery -->
+    <section id="categorized-gallery" class="section alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">4 Motion Types &times; 4 Transfer Directions</span>
+          <h2>Categorized Transfer Gallery</h2>
+          <p>Curated examples organized across all four manipulation &amp; camera motion primitives (<strong>Translation</strong>, <strong>Rotation</strong>, <strong>Open / Close</strong>, <strong>Camera Motion</strong>) and all four transfer directions between human hands and robots. Each clip plays the driving <strong>Source</strong> (left) and <strong>MoBridge</strong> output (right) in sync.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-row">
+            <span class="filter-label">Motion Category</span>
+            <button class="chip active" data-filter-motion="all">All Motions (16)</button>
+            <button class="chip" data-filter-motion="translation">Translation</button>
+            <button class="chip" data-filter-motion="rotation">Rotation</button>
+            <button class="chip" data-filter-motion="open_close">Open / Close</button>
+            <button class="chip" data-filter-motion="camera">Camera Motion</button>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Transfer Direction</span>
+            <button class="chip active" data-filter-dir="all">All Directions</button>
+            <button class="chip" data-filter-dir="h2h">Human &rarr; Human</button>
+            <button class="chip" data-filter-dir="h2r">Human &rarr; Robot</button>
+            <button class="chip" data-filter-dir="r2h">Robot &rarr; Human</button>
+            <button class="chip" data-filter-dir="r2r">Robot &rarr; Robot</button>
+          </div>
+          <div class="filter-meta">
+            <span id="gallery-count">Showing 16 of 16 starred examples</span>
+            <button id="gallery-reset" class="chip" type="button">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Translation (4 directions) -->
+          <article class="video-card gallery-card" data-motion="translation" data-dir="h2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/trans_h2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-translation">Translation</span>
+                <span class="tag tag-dir">Human &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Upward Lift Transfer to Novel Human Scene</h3>
+              <p class="card-desc">Real-recorded vertical hand lift transferred to an unseen human workspace and object.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="translation" data-dir="h2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/trans_h2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-translation">Translation</span>
+                <span class="tag tag-dir">Human &rarr; Robot</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Right-Hand Translation &rarr; Galaxea R1 Lite</h3>
+              <p class="card-desc">Human right-hand 3D translation drives the Galaxea R1 Lite gripper while keeping the robot camera steady.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="translation" data-dir="r2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/trans_r2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-translation">Translation</span>
+                <span class="tag tag-dir">Robot &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">AgiBot Bimanual Garment Fold &rarr; Human Hands</h3>
+              <p class="card-desc">Two-arm robot fabric adjustment transfers to bimanual human hands in a studio scene.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="translation" data-dir="r2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/trans_r2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-translation">Translation</span>
+                <span class="tag tag-dir">Robot &rarr; Robot</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">AgiBot Left-Arm Translation Across Scenes</h3>
+              <p class="card-desc">A 14.5&nbsp;cm left-gripper translation transfers cleanly to a novel edited tabletop scene.</p>
+            </div>
+          </article>
+
+          <!-- Rotation (4 directions) -->
+          <article class="video-card gallery-card" data-motion="rotation" data-dir="h2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/rot_h2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-rotation">Rotation</span>
+                <span class="tag tag-dir">Human &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Wrist Rotation &rarr; Amethyst Crystal Inspection</h3>
+              <p class="card-desc">Smooth wrist twisting transfers to an ornate handheld amethyst crystal with coherent specular shading.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="rotation" data-dir="h2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/rot_h2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-rotation">Rotation</span>
+                <span class="tag tag-dir">Human &rarr; Robot</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Human Wrist Rotation &rarr; Galaxea R1 Lite</h3>
+              <p class="card-desc">Human wrist rotation drives the robot wrist and held plate over a sink workspace.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="rotation" data-dir="r2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/rot_r2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-rotation">Rotation</span>
+                <span class="tag tag-dir">Robot &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">RealSource Object Rotation &rarr; Human Hand</h3>
+              <p class="card-desc">Robot right-gripper translation and rotation of a clamped book transfer naturally to a human hand.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="rotation" data-dir="r2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/rot_r2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-rotation">Rotation</span>
+                <span class="tag tag-dir">Robot &rarr; Robot</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">AgiBot 50&deg; Wrist Rotation Transfer</h3>
+              <p class="card-desc">Right-gripper rotation (up to 50&deg;) transfers to an unseen tabletop arrangement with vessels.</p>
+            </div>
+          </article>
+
+          <!-- Open / Close (4 directions) -->
+          <article class="video-card gallery-card" data-motion="open_close" data-dir="h2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/open_h2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-open_close">Open / Close</span>
+                <span class="tag tag-dir">Human &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Finger Opening &amp; Release &rarr; Crystal Drop</h3>
+              <p class="card-desc">Human pinch release transfers to an ornate held crystal, releasing it naturally onto the surface.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="open_close" data-dir="h2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/open_h2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-open_close">Open / Close</span>
+                <span class="tag tag-dir">Human &rarr; Robot</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Human Release &rarr; RealSource Gripper Opening</h3>
+              <p class="card-desc">Virtual-gripper finger opening maps to physical robot jaw opening, releasing a book onto the desk.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="open_close" data-dir="r2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/open_r2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-open_close">Open / Close</span>
+                <span class="tag tag-dir">Robot &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Galaxea Cap Loosen &amp; Release &rarr; Human Hands</h3>
+              <p class="card-desc">Bimanual robot holding and loosening/releasing a cap transfers to articulated human hands.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="open_close" data-dir="r2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/open_r2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-open_close">Open / Close</span>
+                <span class="tag tag-dir">Robot &rarr; Robot</span>
+                <span class="tag tag-res">MotionPairBench</span>
+              </div>
+              <h3 class="card-title">AgiBot Left-Gripper Closing Transfer</h3>
+              <p class="card-desc">Precision jaw closing transfers between completely different AgiBot kitchen/tabletop tasks without disturbing the idle arm.</p>
+            </div>
+          </article>
+
+          <!-- Camera Motion (4 directions) -->
+          <article class="video-card gallery-card" data-motion="camera" data-dir="h2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/cam_h2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Camera Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-camera">Camera Motion</span>
+                <span class="tag tag-dir">Human &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">EgoDex Yaw-Left Camera &rarr; Human Workspace</h3>
+              <p class="card-desc">First-person head yaw rotation from EgoDex transfers smoothly to a novel textile mending scene.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="camera" data-dir="h2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/cam_h2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-camera">Camera Motion</span>
+                <span class="tag tag-dir">Human &rarr; Robot</span>
+                <span class="tag tag-res">MotionPairBench</span>
+              </div>
+              <h3 class="card-title">Human Head Camera Motion &rarr; AgiBot Robot</h3>
+              <p class="card-desc">Egocentric human camera trajectory from EgoDex drives consistent viewpoint change on an AgiBot robot scene.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="camera" data-dir="r2h">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/cam_r2h.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Camera Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-camera">Camera Motion</span>
+                <span class="tag tag-dir">Robot &rarr; Human</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Galaxea Navigation Camera &rarr; Human Scene</h3>
+              <p class="card-desc">Robot head-camera navigation path drives coherent camera viewpoint motion on a human-hand target scene.</p>
+            </div>
+          </article>
+
+          <article class="video-card gallery-card" data-motion="camera" data-dir="r2r">
+            <div class="video-wrap">
+              <video data-autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/gallery/cam_r2r.mp4" type="video/mp4" />
+              </video>
+              <div class="split-labels"><span class="split-pill">Source</span><span class="split-pill ours">MoBridge</span></div>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="tag tag-motion-camera">Camera Motion</span>
+                <span class="tag tag-dir">Robot &rarr; Robot</span>
+                <span class="tag tag-res">61f &middot; 480p</span>
+              </div>
+              <h3 class="card-title">Galaxea Coordinated Camera &amp; Arm Motion</h3>
+              <p class="card-desc">Combined head-camera and bimanual arm trajectory transfers cleanly across different Galaxea R1 Lite environments.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Independent Body-Motion & Camera Control -->
+    <section id="independent-control" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Disentangled Composition</span>
+          <h2>Independent Body-Motion &amp; Camera Control</h2>
+          <p>Separate body-motion and camera latent pathways allow combining any body-motion source with any camera source on a fixed target first frame (3&times;3 synchronized 61-frame 832&times;480 grids).</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active"
+            data-indep-src="assets/video/independent/grid_01_human_both_hands.mp4"
+            data-indep-caption="Human Target (Both Hands): EgoDex &amp; EgoVid body-motion sources crossed with Galaxea navigation &amp; EgoDex yaw-left camera sources.">
+            Grid 1 &middot; Human Both-Hands
+          </button>
+          <button class="tab-btn"
+            data-indep-src="assets/video/independent/grid_02_robot_to_human.mp4"
+            data-indep-caption="Cross-Embodiment (Robot &rarr; Human): Galaxea &amp; RealSource robot body motions crossed with EgoDex backward &amp; EgoVid camera trajectories on a human target.">
+            Grid 2 &middot; Robot &rarr; Human
+          </button>
+          <button class="tab-btn"
+            data-indep-src="assets/video/independent/grid_03_robot_r01.mp4"
+            data-indep-caption="Robot Target (R01): Galaxea shelf &amp; RealSource book body motions crossed with two Galaxea navigation camera sources.">
+            Grid 3 &middot; Robot Target R01
+          </button>
+          <button class="tab-btn"
+            data-indep-src="assets/video/independent/grid_04_robot_r03.mp4"
+            data-indep-caption="Robot Target (R03): Galaxea pouring &amp; RealSource tool-organizing body motions crossed with two Galaxea camera trajectories.">
+            Grid 4 &middot; Robot Target R03
+          </button>
+        </div>
+
+        <div class="feature-stage">
+          <video id="indep-video" data-autoplay loop muted playsinline controls preload="metadata">
+            <source src="assets/video/independent/grid_01_human_both_hands.mp4" type="video/mp4" />
+          </video>
+          <div class="feature-bar">
+            <p id="indep-caption" class="card-desc" style="font-weight: 500; color: var(--text);">
+              Human Target (Both Hands): EgoDex &amp; EgoVid body-motion sources crossed with Galaxea navigation &amp; EgoDex yaw-left camera sources.
+            </p>
+            <div class="reading-guide">
+              <span><i class="dot-row"></i><strong>Across a row:</strong> fixed body motion, changing camera</span>
+              <span><i class="dot-col"></i><strong>Down a column:</strong> fixed camera, changing body motion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Method Comparisons -->
+    <section id="comparisons" class="section alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Qualitative Comparisons</span>
+          <h2>Comparison with Video-Driven &amp; Action-Driven Baselines</h2>
+          <p>Side-by-side in-the-wild comparisons against released video-driven latent-action models and explicit action-conditioned world models.</p>
+        </div>
+
+        <div class="tabs" data-tab-group="comparisons">
+          <button class="tab-btn active" data-tab="comp-video">Video-Driven Baselines</button>
+          <button class="tab-btn" data-tab="comp-human">Action-Driven (Human Targets)</button>
+          <button class="tab-btn" data-tab="comp-robot">Action-Driven (Robot Targets)</button>
+        </div>
+
+        <!-- Video-driven -->
+        <div class="tab-panel active" data-tab-panel="comparisons" data-tab-id="comp-video">
+          <div class="method-strip">
+            <span class="method-pill ours">MoBridge</span>
+            <span class="method-pill">AdaWorld</span>
+            <span class="method-pill">DisMo</span>
+            <span class="method-pill">FlexAM</span>
+            <span class="method-pill">RynnWorld-Latent</span>
+            <span class="method-pill">DreamDojo-LAM</span>
+          </div>
+          <div class="grid-2">
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/comparisons/comp_video_agibot_cam.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-camera">Camera Motion</span>
+                  <span class="tag tag-dir">AgiBot &rarr; AgiBot</span>
+                </div>
+                <h3 class="card-title">Video-Driven Camera Transfer</h3>
+                <p class="card-desc">MoBridge faithfully tracks both the camera shift and robot workspace structure while baselines drift or under-reproduce viewpoint motion.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/comparisons/comp_video_agibot_to_human.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-translation">Garment Adjustment</span>
+                  <span class="tag tag-dir">AgiBot &rarr; Human</span>
+                </div>
+                <h3 class="card-title">Cross-Embodiment Robot-to-Human Transfer</h3>
+                <p class="card-desc">MoBridge preserves realistic bimanual hand anatomy and object interaction while matching the source robot's fold motion.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Action-driven Human -->
+        <div class="tab-panel" data-tab-panel="comparisons" data-tab-id="comp-human">
+          <div class="method-strip">
+            <span class="method-pill ours">MoBridge</span>
+            <span class="method-pill">JointControlVideo</span>
+            <span class="method-pill">Hand2World</span>
+            <span class="method-pill">Mask2IV</span>
+          </div>
+          <div class="grid-2">
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/comparisons/comp_human_galaxea_cap.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-rotation">Turn a Cap</span>
+                  <span class="tag tag-dir">Galaxea R1 Lite &rarr; Human</span>
+                </div>
+                <h3 class="card-title">Cap-Turning Transfer on Human Target</h3>
+                <p class="card-desc">Compared with explicit hand-retargeted baselines, MoBridge maintains natural contact and finger articulation throughout the turn.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/comparisons/comp_human_realsource_turn.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-rotation">Move &amp; Turn</span>
+                  <span class="tag tag-dir">RealSource &rarr; Human</span>
+                </div>
+                <h3 class="card-title">Object Translation &amp; Rotation on Human Target</h3>
+                <p class="card-desc">MoBridge reproduces both object displacement and wrist rotation without retargeting artifacts or hand deformation.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Action-driven Robot -->
+        <div class="tab-panel" data-tab-panel="comparisons" data-tab-id="comp-robot">
+          <div class="method-strip">
+            <span class="method-pill ours">MoBridge</span>
+            <span class="method-pill">A2World</span>
+            <span class="method-pill">DreamDojo-AC</span>
+            <span class="method-pill">DreamTrue</span>
+            <span class="method-pill">OSCAR</span>
+            <span class="method-pill">Genie Sim</span>
+          </div>
+          <div class="grid-2">
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/comparisons/comp_robot_agibot_rot.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-rotation">Rotation</span>
+                  <span class="tag tag-dir">AgiBot &rarr; AgiBot</span>
+                </div>
+                <h3 class="card-title">Robot End-Effector Rotation Comparison</h3>
+                <p class="card-desc">MoBridge matches rotation magnitude and object coherence directly from source video, outperforming action-conditioned robot world models.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-wrap">
+                <video data-autoplay loop muted playsinline controls preload="metadata">
+                  <source src="assets/video/comparisons/comp_robot_galaxea_cam.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="card-body">
+                <div class="badge-row">
+                  <span class="tag tag-motion-camera">Camera Motion</span>
+                  <span class="tag tag-dir">Galaxea R1 Lite &rarr; AgiBot</span>
+                </div>
+                <h3 class="card-title">Cross-Robot Camera Motion Transfer</h3>
+                <p class="card-desc">MoBridge transfers the full viewpoint shift across robot embodiments while fixed-camera or action-only baselines stay static or distort.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Quantitative Results -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Quantitative Evaluation</span>
+          <h2>Key Benchmark Highlights</h2>
+          <p>State-of-the-art cross-scene and cross-embodiment transfer on MotionPairBench, unseen ALOHA AgileX (MotionPairBench-Sim), 61-frame Human2Robot, and fixed-target independent control.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">+1.63–2.17 dB</div>
+            <div class="kpi-label">MotionPairBench PSNR</div>
+            <div class="kpi-sub">Over best video-driven baseline across robot &amp; human targets</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">+2.28 dB</div>
+            <div class="kpi-label">Zero-Shot Unseen Robot</div>
+            <div class="kpi-sub">MotionPairBench-Sim (ALOHA AgileX, &minus;27.0% LPIPS)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">&minus;31.4%</div>
+            <div class="kpi-label">Human2Robot FVD</div>
+            <div class="kpi-sub">Zero-shot 61-frame transfer (96.61 vs. 140.74)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">&minus;59.6%</div>
+            <div class="kpi-label">B&rarr;C Camera Drift</div>
+            <div class="kpi-sub">Lower cross-factor interference vs. FlexAM</div>
+          </div>
+        </div>
+
+        <div class="tabs" data-tab-group="tables">
+          <button class="tab-btn active" data-tab="tbl-mp">MotionPairBench (Video-Driven)</button>
+          <button class="tab-btn" data-tab="tbl-sim">Unseen Embodiments (Sim &amp; H2R)</button>
+          <button class="tab-btn" data-tab="tbl-indep">Independent Control</button>
+        </div>
+
+        <!-- Table 1: MotionPairBench Video-Driven -->
+        <div class="tab-panel active" data-tab-panel="tables" data-tab-id="tbl-mp">
+          <div class="table-wrap">
+            <table class="metrics">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Robot PSNR&uarr;</th>
+                  <th>Robot LPIPS&darr;</th>
+                  <th>Gripper ADE&darr;</th>
+                  <th>Human PSNR&uarr;</th>
+                  <th>Human LPIPS&darr;</th>
+                  <th>TCP ADE&darr;</th>
+                  <th>TCP Rot.&darr;</th>
+                  <th>Cam RotErr&darr;</th>
+                  <th>Cam TransErr&darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>AdaWorld</td><td>22.316</td><td>0.2654</td><td>5.29</td><td>23.377</td><td>0.2620</td><td>102.94</td><td>20.88</td><td>1.30</td><td>0.722</td></tr>
+                <tr><td>DisMo</td><td class="second">24.555</td><td class="second">0.0759</td><td>2.61</td><td>26.239</td><td>0.0747</td><td>25.97</td><td>6.59</td><td class="second">1.28</td><td>0.622</td></tr>
+                <tr><td>FlexAM</td><td>24.472</td><td>0.0772</td><td class="second">2.14</td><td class="second">26.796</td><td>0.0693</td><td>21.83</td><td class="second">6.22</td><td>1.52</td><td>0.634</td></tr>
+                <tr><td>RynnWorld-Latent</td><td>24.503</td><td>0.0803</td><td>2.86</td><td>26.510</td><td>0.0786</td><td>33.53</td><td>7.86</td><td>1.30</td><td class="second">0.596</td></tr>
+                <tr><td>DreamDojo-LAM</td><td>23.835</td><td>0.0799</td><td>3.90</td><td>26.374</td><td class="second">0.0688</td><td class="second">21.67</td><td>6.35</td><td>1.47</td><td>0.672</td></tr>
+                <tr class="ours-row"><td>MoBridge-13 (Ours)</td><td class="best">26.184</td><td class="best">0.0503</td><td class="best">1.52</td><td class="best">28.963</td><td class="best">0.0421</td><td class="best">21.60</td><td class="best">4.93</td><td class="best">1.12</td><td class="best">0.482</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2: Unseen Embodiments -->
+        <div class="tab-panel" data-tab-panel="tables" data-tab-id="tbl-sim">
+          <div class="grid-2">
+            <div class="table-wrap">
+              <table class="metrics">
+                <thead>
+                  <tr>
+                    <th colspan="4" style="text-align:left;">MotionPairBench-Sim (Zero-Shot ALOHA AgileX, 13f)</th>
+                  </tr>
+                  <tr>
+                    <th>Method</th>
+                    <th>PSNR&uarr;</th>
+                    <th>SSIM&uarr;</th>
+                    <th>LPIPS&darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>A2World</td><td>17.925</td><td>0.8072</td><td>0.1561</td></tr>
+                  <tr><td>OSCAR</td><td class="second">21.147</td><td>0.8444</td><td class="second">0.1140</td></tr>
+                  <tr><td>Genie Sim Dream</td><td>18.961</td><td class="second">0.8598</td><td>0.1533</td></tr>
+                  <tr><td>DreamDojo-LAM</td><td>19.871</td><td>0.8465</td><td>0.1402</td></tr>
+                  <tr class="ours-row"><td>MoBridge-13 (Zero-Shot)</td><td class="best">23.428</td><td class="best">0.8856</td><td class="best">0.0832</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap">
+              <table class="metrics">
+                <thead>
+                  <tr>
+                    <th colspan="5" style="text-align:left;">Human2Robot (Zero-Shot 61-Frame Transfer)</th>
+                  </tr>
+                  <tr>
+                    <th>Method</th>
+                    <th>FVD&darr;</th>
+                    <th>PSNR&uarr;</th>
+                    <th>LPIPS&darr;</th>
+                    <th>TCP ADE&darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>AdaWorld</td><td>1000.94</td><td>18.753</td><td>0.6475</td><td>58.96</td></tr>
+                  <tr><td>DisMo</td><td>189.28</td><td>23.412</td><td>0.3511</td><td>30.56</td></tr>
+                  <tr><td>FlexAM</td><td class="second">140.74</td><td>25.423</td><td class="second">0.2317</td><td class="second">27.87</td></tr>
+                  <tr><td>RynnWorld-Latent</td><td>166.00</td><td>24.725</td><td>0.2491</td><td>41.48</td></tr>
+                  <tr><td>DreamDojo-LAM</td><td>201.20</td><td class="second">25.453</td><td>0.2757</td><td>32.19</td></tr>
+                  <tr class="ours-row"><td>MoBridge-61 (Ours)</td><td class="best">96.61</td><td class="best">26.315</td><td class="best">0.2020</td><td class="best">26.02</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 3: Independent Control -->
+        <div class="tab-panel" data-tab-panel="tables" data-tab-id="tbl-indep">
+          <div class="table-wrap">
+            <table class="metrics">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>TCP ADE&darr;</th>
+                  <th>TCP Rot.&darr;</th>
+                  <th>Cam Rot.&darr;</th>
+                  <th>Cam Trans.&darr;</th>
+                  <th>C&rarr;B Drift&darr;</th>
+                  <th>B&rarr;C Rot.&darr;</th>
+                  <th>B&rarr;C Trans.&darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>FlexAM</td><td>27.93</td><td>8.49</td><td>2.19</td><td>0.6120</td><td>30.92</td><td>1.95</td><td>0.6234</td></tr>
+                <tr class="ours-row"><td>MoBridge-13 (Ours)</td><td class="best">18.95</td><td class="best">4.85</td><td class="best">2.08</td><td class="best">0.3557</td><td class="best">21.64</td><td class="best">0.53</td><td class="best">0.2519</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="section alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Citation</span>
+          <h2>BibTeX</h2>
+        </div>
+
+        <div class="bibtex-box">
+          <button id="copy-bibtex" class="copy-btn" type="button">Copy</button>
+          <pre id="bibtex-code">@article{lv2026mobridge,
+  title={MoBridge: Learning Transferable Latent Actions for Cross-Embodiment World Modeling},
+  author={Lv, Henglei and Deng, Bailin and Liu, Xiaoqiang and Zhou, Yan and Wan, Pengfei and Gao, Lin},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>MoBridge</strong> &middot;
+        <a href="https://github.com/sagileo/MoBridge" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+        <a href="https://huggingface.co/sagileo/MoBridge" target="_blank" rel="noopener noreferrer">HuggingFace</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox for zoomable figures -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
