@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Run one or all bundled MoBridge demo cases.
+# Run bundled MoBridge demo cases.
 # Usage:
-#   bash scripts/demo.sh                         # Run default case (tea_tin) -> outputs/tea_tin.mp4 + outputs/tea_tin_comparison.mp4
-#   bash scripts/demo.sh split_fold_yaw          # Run a specific case under examples/
-#   bash scripts/demo.sh --all                   # Run all bundled cases
-#   bash scripts/demo.sh --all --check-inputs    # Validate all case inputs on CPU
-#   bash scripts/demo.sh --list                  # List available cases
+#   bash scripts/demo.sh                      # Run all bundled cases -> outputs/<case>.mp4 & outputs/<case>_comparison.mp4
+#   bash scripts/demo.sh tea_tin              # Run a specific case under examples/
+#   bash scripts/demo.sh --check-inputs       # Validate all case inputs on CPU
+#   bash scripts/demo.sh --list               # List available cases
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH="$PWD/src:${PYTHONPATH:-}"
@@ -71,7 +70,9 @@ case "${1:-}" in
     done
     ;;
   ""|-*)
-    run_case "tea_tin" "$@"
+    for name in $(list_cases); do
+      run_case "$name" "$@"
+    done
     ;;
   *)
     name="$1"

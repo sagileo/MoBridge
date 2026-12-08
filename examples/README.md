@@ -11,13 +11,12 @@ Each directory contains 61-frame driving inputs (`motion.mp4`, optional `camera.
 | `split_counter_backward` | `split_source` | `egovid` | Separate `camera.mp4` | `3.0 / 1.0 / 1.5` | Manipulation motion combined with a backward camera pull. |
 | `split_shelf_door` | `split_source` | `agibot` | Separate `camera.mp4` | `3.0 / 1.0 / 1.5` | Shelf manipulation motion combined with a lateral camera translation. |
 
-Run any case via [`scripts/demo.sh`](../scripts/demo.sh):
+Run all bundled cases (outputs are saved under `outputs/`) or a single case via [`scripts/demo.sh`](../scripts/demo.sh):
 
 ```bash
-# Validate all bundled inputs on CPU
-bash scripts/demo.sh --all --check-inputs
+# Run all six bundled cases on GPU
+CUDA_VISIBLE_DEVICES=0 bash scripts/demo.sh
 
-# Run a single case or all cases on GPU
+# Run a single case on GPU
 CUDA_VISIBLE_DEVICES=0 bash scripts/demo.sh tea_tin
-CUDA_VISIBLE_DEVICES=0 bash scripts/demo.sh --all
 ```

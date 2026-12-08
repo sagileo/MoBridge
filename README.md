@@ -6,15 +6,14 @@
   Xiaoqiang Liu<sup>4</sup> &nbsp;&middot;&nbsp;
   Yan Zhou<sup>4</sup> &nbsp;&middot;&nbsp;
   Pengfei Wan<sup>4</sup> &nbsp;&middot;&nbsp;
-  Lin Gao<sup>1,2,*</sup>
+  Lin Gao<sup>1,2</sup>
 </p>
 
 <p align="center">
   <sup>1</sup>Institute of Computing Technology, Chinese Academy of Sciences &nbsp;&middot;&nbsp;
   <sup>2</sup>University of Chinese Academy of Sciences<br>
   <sup>3</sup>Cardiff University &nbsp;&middot;&nbsp;
-  <sup>4</sup>KlingAI Research<br>
-  <sub><sup>*</sup>Corresponding author</sub>
+  <sup>4</sup>KlingAI Research
 </p>
 
 <p align="center">
@@ -31,12 +30,6 @@
 </p>
 
 MoBridge is an end-to-end latent-action world model that transfers egocentric hand/robot manipulation and camera motion to a new scene or embodiment from a driving **motion video**, an optional **camera video**, and a single **target image**.
-
-The model encodes five overlapping 13-frame control chunks at 320×256 and jointly generates a continuous 61-frame 832×480 video conditioned on the target first frame, text prompt, and disentangled body-motion and camera latents.
-
-<p align="center">
-  <img src="assets/pipeline.png" alt="MoBridge architecture overview" width="100%">
-</p>
 
 ## Installation
 
@@ -89,20 +82,10 @@ curl -fL --retry 3 https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt -o
 
 ## Quickstart Demo
 
-The [bundled demos](examples/README.md) use 61 frames at 832×480, 30 Euler steps and seed 42. The launcher reads each example's guidance scales and camera mode from its `case.json`; `release_book` holds the camera fixed (`--static-camera`). Run `bash scripts/demo.sh --list` to see the available inputs.
-
-Generated videos are saved by default under `outputs/` as both `outputs/<case>.mp4` and a side-by-side comparison video `outputs/<case>_comparison.mp4` (`[Motion & Camera Source | Generated]` for single-source, or `[Motion Source | Camera Source | Generated]` for split-source).
+Run all six [bundled demos](examples/README.md) (outputs are saved under `outputs/`):
 
 ```bash
-# Validate demo inputs on CPU (no weights or GPU required)
-bash scripts/demo.sh --all --check-inputs
-
-# Run the default tea_tin demo -> outputs/tea_tin.mp4 & outputs/tea_tin_comparison.mp4
 CUDA_VISIBLE_DEVICES=0 bash scripts/demo.sh
-
-# Run a split-source demo or all six demos
-CUDA_VISIBLE_DEVICES=0 bash scripts/demo.sh split_fold_yaw
-CUDA_VISIBLE_DEVICES=0 bash scripts/demo.sh --all
 ```
 
 ## Inference on Custom Videos
@@ -151,14 +134,6 @@ NNODES=2 GPUS_PER_NODE=8 NODE_RANK=0 MASTER_ADDR=node0.example.org \
 ```
 
 See [docs/data.md](docs/data.md) for the unified dataset format and [docs/training.md](docs/training.md) for detailed launch, text caching, and resume instructions.
-
-## Verification
-
-Run the CPU unit test suite:
-
-```bash
-python -m pytest -q tests
-```
 
 ## Citation
 
