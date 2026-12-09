@@ -624,7 +624,7 @@ body {
 }
 
 .card-body {
-  padding: 13px 16px 15px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   gap: 7px;
