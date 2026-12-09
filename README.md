@@ -19,8 +19,7 @@
 <p align="center">
   <a href="https://sagileo.github.io/MoBridge/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project-MoBridge-2f8de4" alt="Project Page"></a>
   <a href="https://sagileo.github.io/MoBridge/assets/paper/MoBridge.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84%20Paper-MoBridge-2ea44f" alt="Paper PDF"></a>
-  <!-- Replace href with your arXiv URL once available -->
-  <a href=""><img src="https://img.shields.io/badge/arXiv-MoBridge-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.13011"><img src="https://img.shields.io/badge/arXiv-2612.13011-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://github.com/sagileo/MoBridge"><img src="https://img.shields.io/badge/GitHub-MoBridge-181717?logo=github&logoColor=white" alt="GitHub"></a>
   <a href="https://huggingface.co/sagileo/MoBridge"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-MoBridge-FFD21E" alt="Hugging Face"></a>
 </p>
@@ -143,7 +142,7 @@ If you find MoBridge useful for your research, please consider citing:
 @article{lv2026mobridge,
   title={MoBridge: Learning Transferable Latent Actions for Cross-Embodiment World Modeling},
   author={Lv, Henglei and Deng, Bailin and Liu, Xiaoqiang and Zhou, Yan and Wan, Pengfei and Gao, Lin},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2612.13011},
   year={2026}
 }
 ```
