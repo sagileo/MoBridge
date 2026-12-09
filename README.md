@@ -4,7 +4,7 @@ Static GitHub Pages site for **MoBridge: Learning Transferable Latent Actions fo
 
 - **Code**: https://github.com/sagileo/MoBridge
 - **Model Weights**: https://huggingface.co/sagileo/MoBridge
-- **arXiv**: Update `#arxiv-link` in `index.html` and the BibTeX `eprint` field once the arXiv preprint is uploaded.
+- **arXiv**: https://arxiv.org/abs/2612.13011
 
 ## Local Preview
 
